@@ -1,0 +1,297 @@
+@import 'tailwindcss';
+
+
+
+@plugin '@tailwindcss/forms' {
+  strategy: class;
+}
+
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../views";
+@source "../../../resources/views/reseller";
+@source "../../../extensions/**/*.blade.php";
+@source "../../../extensions/Servers/Proxmox";
+@source "../../../extensions/Others/Pages";
+@source inline("!w-fit bg-background bg-background-secondary bg-background-secondary/50 bg-primary bg-secondary/10 block border border-b border-dashed border-neutral break-words col-span-full container cursor-pointer dark:prose-invert fixed flex flex-1 flex-col flex-wrap font-bold font-medium font-semibold gap-1 gap-2 gap-3 gap-4 gap-5 gap-x-3 gap-y-1 gap-y-2 grid h-fit hidden hover:bg-background-secondary/80 hover:text-primary hover:text-primary/80 hover:text-red-700 hover:underline inline-flex items-center items-start justify-between justify-center left-0 lg:grid-cols-4 max-w-full mb-1 mb-4 mb-6 mb-8 md:grid-cols-2 ml-2 mr-2 mt-1 mt-14 mt-2 mt-3 mt-4 mt-6 opacity-60 p-2 p-4 p-6 pl-1 prose prose-sm px-2 px-4 px-6 py-0.5 py-3 py-4 right-0 rounded-lg rounded-md shrink-0 size-4 size-5 sm:flex space-y-1 space-y-2 space-y-4 space-y-6 sr-only text-2xl text-base text-base/50 text-base/60 text-base/80 text-center text-lg text-primary text-red-500 text-secondary text-sm text-warning text-white text-xl text-xs tracking-wider uppercase w-fit w-full whitespace-nowrap z-10");
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-20deg);
+    }
+    50% {
+      transform: rotate(20deg);
+    }
+  }
+}
+
+@theme inline {
+  --color-primary: hsl(var(--color-primary));
+  --color-secondary: hsl(var(--color-secondary));
+
+  --color-neutral: hsl(var(--color-neutral));
+  
+  --color-base: hsl(var(--color-base));
+  --color-muted: hsl(var(--color-muted));
+  --color-inverted: hsl(var(--color-inverted));
+  
+  --color-success: hsl(var(--color-success));
+  --color-error: hsl(var(--color-error));
+  --color-warning: hsl(var(--color-warning));
+  --color-inactive: hsl(var(--color-inactive));
+  --color-info: hsl(var(--color-info));
+  --color-background: hsl(var(--color-background));
+  --color-background-secondary: hsl(var(--color-background-secondary));
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  
+  html {
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  * {
+    font-synthesis: none;
+  }
+}
+
+.page-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  line-height: 45px !important;
+}
+
+.secondary-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+  line-height: 32px !important;
+}
+
+.nav-text {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 24px !important;
+}
+
+.normal-text {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+
+.nav-sub-text {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+
+.button-text {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 24px !important;
+}
+
+.small-text {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+}
+
+.section-title-medium {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 32px !important;
+}
+
+.small-text-muted {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 300 !important;
+  line-height: 20px !important;
+}
+
+
+.check-out-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 36px !important;
+}
+
+
+.check-out-title-semi {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+  line-height: 36px !important;
+}
+
+
+.radio-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 24px !important;
+}
+
+
+.radio-title-semi {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+
+
+.check-out-text {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 34px !important;
+}
+
+
+.check-out-text-small {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+}
+
+
+.check-out-text-small-bold {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+}
+
+@utility text-nowrap {
+  text-wrap: nowrap;
+}
+
+@utility text-wrap {
+  text-wrap: wrap;
+}
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--color-background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-neutral));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-muted));
+}
+
+.dark ::-webkit-scrollbar-track,
+.dark::-webkit-scrollbar-track {
+  background: hsl(var(--color-background));
+}
+
+.dark ::-webkit-scrollbar-thumb,
+.dark::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-neutral));
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+.dark::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-muted));
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--color-neutral)) hsl(var(--color-background));
+}
+
+
+aside[aria-label="sidebar-panel"] *::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-base) / 0.2);
+}
+aside[aria-label="sidebar-panel"] *::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-base) / 0.4);
+}
+
+aside[aria-label="sidebar-panel"] * {
+  scrollbar-color: hsl(var(--color-base) / 0.2) transparent;
+}
+
+
+.citadel-discord-btn {
+  display: flex;
+  padding: 0.5rem 1.4rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  vertical-align: middle;
+  align-items: center;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(86, 98, 246, 0.25);
+  gap: 0.75rem;
+  color: #ffffff;
+  background-color: #5662f6;
+  cursor: pointer;
+  transition: all 0.6s ease;
+  text-decoration: none;
+}
+
+.citadel-discord-btn svg {
+  height: 24px;
+  width: 24px;
+  fill: #fff;
+  flex-shrink: 0;
+}
+
+.citadel-discord-btn:hover {
+  transform: scale(1.02);
+  background-color: rgb(119, 133, 204);
+  box-shadow: 0 2px 4px rgba(119, 133, 204, 0.1);
+}
+
+.citadel-discord-btn:active {
+  transform: scale(0.98);
+  opacity: 0.8;
+}
+
+@import './easymde.css'

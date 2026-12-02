@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/bootstrap.php" cacheDirectory="/tmp/paymenter-phpunit" colors="true">
+    <testsuites>
+        <testsuite name="Paymenter">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="ProxTree">
+            <directory>extensions/Servers/ProxTree/tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

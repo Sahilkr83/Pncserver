@@ -1,0 +1,152 @@
+<?php
+
+return [
+    'overview' => 'Overview',
+    'console' => 'Console',
+    'graphs' => 'Graphs',
+    'backups' => 'Backups',
+    'snapshots' => 'Snapshots',
+    'network' => 'Network',
+    'firewall' => 'Firewall',
+    'reinstall' => 'Reinstall',
+    'settings' => 'Settings',
+    'tasks' => 'Tasks',
+    'suspended_title' => 'Server suspended',
+    'suspended_body' => 'This server is suspended. Please contact support for more information.',
+    'installing_title' => 'Installation in progress',
+    'installing_body' => 'This server is being (re)installed. This page refreshes automatically.',
+    'stub_body' => 'This page is part of the ProxmoxVE foundation build and is completed by the UI milestone.',
+
+    /*
+     * Shared bits (client area)
+     */
+    'refresh' => 'Refresh',
+    'retry' => 'Retry',
+    'cancel' => 'Cancel',
+    'copy' => 'Copy to clipboard',
+    'node' => 'Node',
+    'cluster' => 'Cluster',
+    'working' => 'Working',
+    'syncing' => 'Syncing',
+    'primary_ip' => 'Primary IP',
+    'hostname' => 'Hostname',
+
+    /*
+     * Power actions
+     */
+    'action_start' => 'Start',
+    'action_shutdown' => 'Shutdown',
+    'action_reboot' => 'Reboot',
+    'action_stop' => 'Stop',
+    'action_reset' => 'Reset',
+    'confirm_power_title' => ':action server?',
+    'confirm_power_body' => 'Are you sure you want to :action ":hostname"?',
+    'power_sent' => ':action signal sent — the task is now running.',
+
+    /*
+     * Overview
+     */
+    'live_status' => 'Live status',
+    'status_running' => 'Running',
+    'status_stopped' => 'Stopped',
+    'status_paused' => 'Paused',
+    'status_unknown' => 'Unknown',
+    'specifications' => 'Specifications',
+    'cpu' => 'CPU',
+    'memory' => 'Memory',
+    'disk' => 'Disk',
+    'os_template' => 'OS template',
+    'agent_badge' => 'Guest agent',
+    'agent_running' => 'The QEMU guest agent is running',
+    'uptime' => 'Uptime',
+    'updated' => 'Updated',
+    'live_unavailable' => 'Live status is temporarily unavailable — showing the last known state.',
+    'resource_usage' => 'Resource usage',
+    'cpu_usage' => 'CPU',
+    'memory_usage' => 'Memory',
+    'disk_usage' => 'Disk',
+    'ip_addresses' => 'IP addresses',
+    'no_ips' => 'No IP addresses assigned to this server.',
+    'no_ips_title' => 'No network addresses',
+    'recent_tasks' => 'Recent tasks',
+    'view_all_tasks' => 'View all',
+    'no_tasks' => 'No tasks recorded yet.',
+    'no_tasks_title' => 'No tasks yet',
+    'unavailable' => 'Unavailable',
+
+    /*
+     * Task log
+     */
+    'task_log' => 'Task log',
+    'tasks_disabled_title' => 'Task log disabled',
+    'tasks_disabled_body' => 'The task log is not enabled for this server. Contact support if you believe this is a mistake.',
+    'task_type' => 'Task',
+    'task_status' => 'Status',
+    'task_started' => 'Started',
+    'task_duration' => 'Duration',
+    'task_status_running' => 'Running',
+    'task_status_success' => 'Success',
+    'task_status_failed' => 'Failed',
+    'no_tasks_title' => 'No tasks yet',
+    'no_tasks_body' => 'Actions like power changes, backups and restores will show up here.',
+    'error_details' => 'Error details',
+    'task_snapshot' => 'Snapshot ":name"',
+    'task_types' => [
+        'clone' => 'Provisioning',
+        'vzdump' => 'Backup',
+        'qmrestore' => 'Backup restore',
+        'resize' => 'Disk resize',
+    ],
+
+    /*
+     * Graphs
+     */
+    'timeframe_hour' => 'Hour',
+    'timeframe_day' => 'Day',
+    'timeframe_week' => 'Week',
+    'timeframe_month' => 'Month',
+    'graphs_cpu_title' => 'CPU usage',
+    'graphs_mem_title' => 'Memory usage',
+    'graphs_net_title' => 'Network traffic',
+    'graphs_disk_title' => 'Disk I/O',
+    'graphs_net_in' => 'Inbound',
+    'graphs_net_out' => 'Outbound',
+    'graphs_disk_read' => 'Read',
+    'graphs_disk_write' => 'Write',
+    'graphs_in_short' => 'In',
+    'graphs_out_short' => 'Out',
+    'graphs_read_short' => 'R',
+    'graphs_write_short' => 'W',
+    'graphs_unavailable' => 'Metrics are temporarily unavailable. Please try again in a moment.',
+    'graphs_empty' => 'No metrics for this timeframe yet',
+    'graphs_empty_hint' => 'Metrics appear once the server has been running for a while. Try a shorter timeframe or check back later.',
+
+    /*
+     * Console
+     */
+    'console_disabled_title' => 'Console disabled',
+    'console_disabled_body' => 'The console is not available for this server. Contact support if you need access.',
+    'console_connect' => 'Connect',
+    'console_reconnect' => 'Reconnect',
+    'console_disconnect' => 'Disconnect',
+    'console_cad' => 'Ctrl+Alt+Del',
+    'console_cad_hint' => 'Send Ctrl+Alt+Del to the server',
+    'console_clipboard' => 'Clipboard',
+    'console_clipboard_hint' => 'Paste text below and send it to the server clipboard.',
+    'console_clipboard_placeholder' => 'Type or paste text…',
+    'console_clipboard_send' => 'Send to server',
+    'console_fullscreen' => 'Fullscreen',
+    'console_popup' => 'Open in window',
+    'console_state_connecting' => 'Connecting',
+    'console_state_connected' => 'Connected',
+    'console_state_disconnected' => 'Disconnected',
+    'console_state_error' => 'Connection failed',
+    'console_idle_title' => 'Ready to connect',
+    'console_idle_body' => 'Start a console session to interact with your server directly, even without network access.',
+    'console_disconnected_body' => 'The console session ended.',
+    'console_closed_dirty' => 'The connection was lost. The server may be stopped, starting up, or unreachable.',
+    'console_start_failed' => 'Could not start the console session.',
+    'console_security_failed' => 'Security negotiation with the hypervisor failed',
+    'console_lib_loading' => 'The console client is still loading — please try again in a moment.',
+    'console_note' => 'Console sessions are short-lived and single-use. If the connection drops, simply reconnect.',
+];

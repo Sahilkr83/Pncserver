@@ -1,0 +1,210 @@
+/*
+ * VirtPanel extension styles — subtle, theme-aware, VirtFusion-inspired.
+ * All colors derive from Paymenter's CSS variables so custom themes still work.
+ */
+
+.pve-card {
+    @apply rounded-2xl border border-base/5 bg-background-secondary p-6;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pve-card:hover {
+    border-color: hsl(var(--color-base) / 0.08);
+    box-shadow: 0 8px 30px hsl(var(--color-base) / 0.06);
+}
+
+.pve-card-interactive {
+    cursor: pointer;
+}
+
+.pve-card-interactive:hover {
+    transform: translateY(-1px);
+}
+
+.pve-card-interactive:active {
+    transform: translateY(0);
+}
+
+/* Status dot pulse */
+@keyframes pve-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+}
+
+.pve-pulse {
+    animation: pve-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Usage bar shimmer when data is stale */
+@keyframes pve-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.pve-shimmer {
+    background: linear-gradient(
+        90deg,
+        hsl(var(--color-base) / 0.10) 0%,
+        hsl(var(--color-base) / 0.18) 50%,
+        hsl(var(--color-base) / 0.10) 100%
+    );
+    background-size: 200% 100%;
+    animation: pve-shimmer 2s linear infinite;
+}
+
+/* Smooth progress fill */
+.pve-progress-fill {
+    transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Icon badges */
+.pve-icon-badge {
+    @apply flex size-10 items-center justify-center rounded-xl;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pve-icon-badge:hover {
+    transform: scale(1.05);
+}
+
+.pve-icon-badge-primary {
+    @apply bg-primary/10 text-primary;
+}
+
+.pve-icon-badge-success {
+    @apply bg-success/10 text-success;
+}
+
+.pve-icon-badge-warning {
+    @apply bg-warning/10 text-warning;
+}
+
+.pve-icon-badge-error {
+    @apply bg-error/10 text-error;
+}
+
+.pve-icon-badge-info {
+    @apply bg-info/10 text-info;
+}
+
+.pve-icon-badge-neutral {
+    @apply bg-base/5 text-muted;
+}
+
+/* Section headers */
+.pve-section-header {
+    @apply flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted;
+}
+
+.pve-section-header::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    border-radius: 999px;
+    background: hsl(var(--color-primary));
+    opacity: 0.8;
+}
+
+/* Skeleton loaders */
+@keyframes pve-skeleton {
+    0% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0.4;
+    }
+}
+
+.pve-skeleton {
+    animation: pve-skeleton 1.5s ease-in-out infinite;
+}
+
+/* Page enter transition */
+@keyframes pve-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pve-fade-up {
+    animation: pve-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Staggered children */
+.pve-stagger > * {
+    animation: pve-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pve-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.pve-stagger > *:nth-child(2) { animation-delay: 0.04s; }
+.pve-stagger > *:nth-child(3) { animation-delay: 0.06s; }
+.pve-stagger > *:nth-child(4) { animation-delay: 0.08s; }
+.pve-stagger > *:nth-child(5) { animation-delay: 0.10s; }
+.pve-stagger > *:nth-child(6) { animation-delay: 0.12s; }
+.pve-stagger > *:nth-child(7) { animation-delay: 0.14s; }
+.pve-stagger > *:nth-child(8) { animation-delay: 0.16s; }
+.pve-stagger > *:nth-child(9) { animation-delay: 0.18s; }
+.pve-stagger > *:nth-child(10) { animation-delay: 0.20s; }
+
+/* Action button ripple focus */
+.pve-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.pve-btn:focus-visible {
+    outline: 2px solid hsl(var(--color-primary));
+    outline-offset: 2px;
+}
+
+/* Subtle glow for primary action */
+.pve-btn-primary {
+    box-shadow: 0 0 0 1px hsl(var(--color-primary) / 0.2), 0 2px 8px hsl(var(--color-primary) / 0.15);
+}
+
+.pve-btn-primary:hover {
+    box-shadow: 0 0 0 1px hsl(var(--color-primary) / 0.3), 0 4px 12px hsl(var(--color-primary) / 0.25);
+}
+
+/* Table row hover */
+.pve-table-row {
+    transition: background-color 0.15s ease;
+}
+
+.pve-table-row:hover {
+    background-color: hsl(var(--color-base) / 0.03);
+}
+
+/* Sparkline container */
+.pve-sparkline {
+    height: 40px;
+    min-width: 120px;
+}
+
+/* Scrollbar for tab overflow */
+.pve-scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.pve-scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}

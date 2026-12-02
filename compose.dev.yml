@@ -1,0 +1,154 @@
+
+name: paymenter-local
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    working_dir: /app
+    env_file:
+      - .env
+    environment:
+      APP_ENV: local
+    volumes:
+      - ./:/app
+      - paymenter_vendor:/app/vendor
+      - paymenter_node_modules:/app/node_modules
+    command:
+      - sh
+      - -lc
+      - >-
+        mkdir -p bootstrap/cache storage/app/public storage/framework/cache/data
+        storage/framework/sessions storage/framework/testing storage/framework/views storage/logs
+        && chown -R www-data:www-data bootstrap/cache storage
+        && php-fpm -F
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - runtime
+    restart: unless-stopped
+
+  kyc-ocr:
+    profiles: [kyc-ocr]
+    image: paymenter-local-kyc-ocr
+    build:
+      context: ./docker/kyc-ocr
+    environment:
+      KYC_OCR_TOKEN: ${KYC_OCR_TOKEN:-}
+    networks: [runtime]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os, urllib.request; r = urllib.request.Request('http://127.0.0.1:8081/health', headers={'Authorization': 'Bearer ' + os.environ['KYC_OCR_TOKEN']}); urllib.request.urlopen(r, timeout=17).close()"]
+      interval: 30s
+      timeout: 18s
+      retries: 3
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    cpus: 1
+    pids_limit: 24
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./:/app:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - runtime
+      - frontend
+    restart: unless-stopped
+
+  database:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - paymenter_database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - runtime
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    volumes:
+      - paymenter_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - runtime
+    restart: unless-stopped
+
+  node:
+    image: node:22.12-alpine
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - paymenter_node_modules:/app/node_modules
+      - paymenter_vendor:/app/vendor:ro
+    ports:
+      - "127.0.0.1:5173:5173"
+    networks:
+      - setup
+    entrypoint: ["npm"]
+
+  composer:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    profiles: ["tools"]
+    working_dir: /app
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+      - paymenter_vendor:/app/vendor
+    networks:
+      - setup
+    entrypoint: ["composer"]
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    networks:
+      - runtime
+      - frontend
+    restart: unless-stopped
+
+networks:
+  runtime:
+    internal: true
+  setup:
+    driver: bridge
+  frontend:
+    driver: bridge
+
+volumes:
+  paymenter_database:
+  paymenter_redis:
+  paymenter_vendor:
+  paymenter_node_modules:

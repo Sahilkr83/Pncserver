@@ -1,0 +1,97 @@
+name: paymenter-phase2a-tests
+
+services:
+  tests:
+    image: paymenter-local-app
+    pull_policy: never
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs
+        exec php vendor/bin/phpunit
+    environment:
+      APP_ENV: testing
+      APP_KEY: ${TEST_APP_KEY:?Use a dedicated test environment file}
+      APP_DEBUG: "false"
+      DEBUGBAR_ENABLED: "false"
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mariadb
+      DB_HOST: test-database
+      DB_PORT: "3306"
+      DB_DATABASE: paymenter_phase2a_test
+      DB_USERNAME: paymenter_test
+      DB_PASSWORD: ${TEST_DB_PASSWORD:?Use a dedicated test environment file}
+      CACHE_STORE: array
+      REDIS_HOST: test-redis
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      TELEMETRY_ENABLED: "false"
+    volumes:
+      - ./:/app:ro
+      - ./tests/container.env:/app/.env:ro
+      - test_vendor:/app/vendor:ro
+    tmpfs:
+      - /app/bootstrap/cache
+      - /app/storage
+    depends_on:
+      test-database:
+        condition: service_healthy
+      test-redis:
+        condition: service_healthy
+    networks: [test-runtime]
+
+  test-redis:
+    image: redis:7-alpine
+    pull_policy: never
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    networks: [test-runtime]
+
+  kyc-ocr:
+    profiles: [kyc-ocr]
+    image: paymenter-local-kyc-ocr
+    pull_policy: never
+    entrypoint: [python3, /worker/smoke.py]
+    volumes:
+      - ./tests/Support/reseller-queue-burst.py:/fixtures/reseller-queue-burst.py:ro
+      - ./app/ResellerCore/application-queue.lua:/fixtures/application-queue.lua:ro
+    networks: [test-runtime]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    cpus: 1
+    pids_limit: 24
+
+  test-database:
+    image: mariadb:10.11
+    pull_policy: never
+    hostname: paymenter-phase2a-test-db
+    environment:
+      MARIADB_DATABASE: paymenter_phase2a_test
+      MARIADB_USER: paymenter_test
+      MARIADB_PASSWORD: ${TEST_DB_PASSWORD:?Use a dedicated test environment file}
+      MARIADB_ROOT_PASSWORD: ${TEST_DB_ROOT_PASSWORD:?Use a dedicated test environment file}
+    volumes:
+      - test_database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [test-runtime]
+
+networks:
+  test-runtime:
+    internal: true
+
+volumes:
+  test_database:
+  test_vendor:
+    external: true
+    name: paymenter-local_paymenter_vendor

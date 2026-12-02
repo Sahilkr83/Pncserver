@@ -1,0 +1,12 @@
+Local patches on top of VirtPanel 4.6.0 (now 4.6.9):
+1. console-shell.blade.php, admin/console-popup.blade.php: noVNC import lib/rfb.js -> core/rfb.js
+2. components/layout.blade.php line 436: header Console button opens the normal console page instead of /console/popup
+3. Customer credentials mail (installed / reinstalled / password_changed) now includes Gateway and Subnet mask
+   (CustomerMailService::networkDetails, ProvisioningService return data, resources/views/mail/credentials.blade.php).
+   IPv4 mask is dotted (255.255.255.0); IPv6 shows prefix (/64). Values come from the IP's gateway or its pool.
+4. routes/web.php: /virtpanel/{service}/console/popup now redirects to the normal console page (popup rendered unstyled
+   in the Citadel theme). Removed the "Open in window" button from console-shell.blade.php.
+5. Customer IPv4 selector at checkout: product setting allow_ip_choice (VirtPanel.php getProductConfig/getCheckoutConfig),
+   ProvisioningService::provision/provisionServer/allocateIps honour the chosen address (property virtpanel_ipv4).
+6. Admin Dashboard "Edit expiry & price": date + time picker, price-only edits keep the exact stored expiry.
+7. Settings -> Billing -> Default expiry time (used by the Dashboard expiry window).
